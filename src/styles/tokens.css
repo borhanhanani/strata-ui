@@ -1,0 +1,204 @@
+/*
+ * Strata UI design tokens. This is the only file that holds raw colour values.
+ * Primitives (ramps) feed semantic tokens; components only use the semantic ones.
+ * src/lib/tokens.ts parses this file for the docs and the contrast tests, so keep
+ * colour values as 6-digit hex or a single var() reference.
+ */
+
+:root {
+  /* Graphite: a slightly cool gray */
+  --gray-0: #ffffff;
+  --gray-50: #f7f8fa;
+  --gray-100: #eef0f3;
+  --gray-200: #e0e3e8;
+  --gray-300: #c8cdd5;
+  --gray-400: #9aa2ae;
+  --gray-450: #848d9b;
+  --gray-500: #6b7482;
+  --gray-600: #525a67;
+  --gray-700: #3d444f;
+  --gray-800: #2a303a;
+  --gray-850: #1e222a;
+  --gray-900: #171a21;
+  --gray-925: #13161c;
+  --gray-950: #0f1116;
+
+  /* Deep teal: the single accent */
+  --teal-50: #eefaf8;
+  --teal-100: #d4f1ec;
+  --teal-200: #a9e2da;
+  --teal-300: #72ccc2;
+  --teal-400: #3fb0a7;
+  --teal-500: #22948d;
+  --teal-600: #167672;
+  --teal-700: #135f5d;
+  --teal-800: #134c4b;
+  --teal-900: #102e2f;
+  --teal-950: #052526;
+
+  /* Status hues */
+  --green-50: #ecfdf3;
+  --green-300: #75d69c;
+  --green-600: #1a7f45;
+  --green-700: #14663a;
+  --green-950: #0f2a1c;
+  --amber-50: #fff8eb;
+  --amber-300: #f5c265;
+  --amber-600: #a85d06;
+  --amber-700: #8a4b06;
+  --amber-950: #2e2008;
+  --red-50: #fef2f2;
+  --red-200: #fbc4c4;
+  --red-300: #f7a1a1;
+  --red-600: #c4292f;
+  --red-700: #a52025;
+  --red-950: #331417;
+  --blue-50: #eff6ff;
+  --blue-300: #93c1fd;
+  --blue-600: #2563c9;
+  --blue-700: #1d4fa3;
+  --blue-950: #122441;
+
+  /* Type: 7 steps */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.375rem;
+  --font-size-2xl: 1.75rem;
+  --font-size-3xl: 2.25rem;
+  --line-height-xs: 1rem;
+  --line-height-sm: 1.25rem;
+  --line-height-md: 1.5rem;
+  --line-height-lg: 1.75rem;
+  --line-height-xl: 1.875rem;
+  --line-height-2xl: 2.25rem;
+  --line-height-3xl: 2.75rem;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Spacing and shape */
+  --space-unit: 0.25rem;
+  --corner-sm: 0.25rem;
+  --corner-md: 0.375rem;
+  --corner-lg: 0.625rem;
+  --corner-xl: 0.875rem;
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --easing-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+/* Light theme */
+:root {
+  color-scheme: light;
+
+  --bg: var(--gray-0);
+  --bg-subtle: var(--gray-50);
+  --surface: var(--gray-0);
+  --surface-raised: var(--gray-0);
+  --surface-hover: var(--gray-100);
+  --border: var(--gray-200);
+  --border-strong: var(--gray-450);
+  --text: var(--gray-900);
+  --text-muted: var(--gray-600);
+
+  --accent: var(--teal-700);
+  --accent-hover: var(--teal-800);
+  --accent-fg: var(--gray-0);
+  --accent-subtle: var(--teal-50);
+  --accent-text: var(--teal-700);
+  --focus-ring: var(--teal-600);
+
+  --success: var(--green-600);
+  --success-subtle: var(--green-50);
+  --success-text: var(--green-700);
+  --warning: var(--amber-600);
+  --warning-subtle: var(--amber-50);
+  --warning-text: var(--amber-700);
+  --danger: var(--red-600);
+  --danger-hover: var(--red-700);
+  --danger-fg: var(--gray-0);
+  --danger-subtle: var(--red-50);
+  --danger-text: var(--red-700);
+  --info: var(--blue-600);
+  --info-subtle: var(--blue-50);
+  --info-text: var(--blue-700);
+
+  --inverse-bg: var(--gray-900);
+  --inverse-fg: var(--gray-50);
+  --skeleton: var(--gray-200);
+  --overlay: rgb(15 17 22 / 0.48);
+
+  --chart-1: var(--teal-600);
+  --chart-2: var(--blue-600);
+  --chart-3: var(--amber-600);
+  --chart-4: var(--gray-500);
+
+  --elevation-1: 0 1px 2px rgb(15 17 22 / 0.08);
+  --elevation-2: 0 4px 12px rgb(15 17 22 / 0.1), 0 1px 3px rgb(15 17 22 / 0.08);
+  --elevation-3: 0 16px 40px rgb(15 17 22 / 0.18), 0 4px 12px rgb(15 17 22 / 0.08);
+}
+
+/* Dark theme. Depth comes mostly from lighter surfaces, so shadows stay soft. */
+.dark {
+  color-scheme: dark;
+
+  --bg: var(--gray-950);
+  --bg-subtle: var(--gray-925);
+  --surface: var(--gray-900);
+  --surface-raised: var(--gray-850);
+  --surface-hover: var(--gray-800);
+  --border: var(--gray-800);
+  --border-strong: var(--gray-500);
+  --text: var(--gray-100);
+  --text-muted: var(--gray-400);
+
+  --accent: var(--teal-300);
+  --accent-hover: var(--teal-200);
+  --accent-fg: var(--teal-950);
+  --accent-subtle: var(--teal-900);
+  --accent-text: var(--teal-300);
+  --focus-ring: var(--teal-300);
+
+  --success: var(--green-300);
+  --success-subtle: var(--green-950);
+  --success-text: var(--green-300);
+  --warning: var(--amber-300);
+  --warning-subtle: var(--amber-950);
+  --warning-text: var(--amber-300);
+  --danger: var(--red-300);
+  --danger-hover: var(--red-200);
+  --danger-fg: var(--red-950);
+  --danger-subtle: var(--red-950);
+  --danger-text: var(--red-300);
+  --info: var(--blue-300);
+  --info-subtle: var(--blue-950);
+  --info-text: var(--blue-300);
+
+  --inverse-bg: var(--gray-100);
+  --inverse-fg: var(--gray-900);
+  --skeleton: var(--gray-800);
+  --overlay: rgb(0 0 0 / 0.64);
+
+  --chart-1: var(--teal-300);
+  --chart-2: var(--blue-300);
+  --chart-3: var(--amber-300);
+  --chart-4: var(--gray-400);
+
+  --elevation-1: 0 1px 2px rgb(0 0 0 / 0.24);
+  --elevation-2: 0 4px 12px rgb(0 0 0 / 0.28);
+  --elevation-3: 0 16px 40px rgb(0 0 0 / 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-slow: 0.01ms;
+  }
+}
