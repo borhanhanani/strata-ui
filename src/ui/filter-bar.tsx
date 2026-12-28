@@ -73,7 +73,7 @@ export function FilterBar({
         {filters.map((filter) => (
           <DropdownMenu key={filter.id}>
             <DropdownMenuTrigger asChild>
-              <Button variant="secondary">
+              <Button variant="secondary" aria-label={`${filter.label} filter`}>
                 {filter.label}
                 <ChevronDown aria-hidden="true" className="size-4 text-text-muted" />
               </Button>
