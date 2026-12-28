@@ -35,12 +35,15 @@ const contentVariants = cva(
 );
 
 export type DialogContentProps = ComponentPropsWithoutRef<typeof DialogPrimitive.Content> &
-  VariantProps<typeof contentVariants>;
+  VariantProps<typeof contentVariants> & {
+    /** Only for surfaces with another obvious way out, such as the command menu. */
+    hideClose?: boolean;
+  };
 
 export const DialogContent = forwardRef<
   ElementRef<typeof DialogPrimitive.Content>,
   DialogContentProps
->(function DialogContent({ side, className, children, ...props }, ref) {
+>(function DialogContent({ side, className, children, hideClose = false, ...props }, ref) {
   const opener = useRef<HTMLElement | null>(null);
 
   return (
@@ -64,11 +67,13 @@ export const DialogContent = forwardRef<
         {...props}
       >
         {children}
-        <DialogPrimitive.Close asChild>
-          <IconButton label="Close" size="sm" className="absolute top-3 right-3">
-            <X aria-hidden="true" className="size-4" />
-          </IconButton>
-        </DialogPrimitive.Close>
+        {!hideClose && (
+          <DialogPrimitive.Close asChild>
+            <IconButton label="Close" size="sm" className="absolute top-3 right-3">
+              <X aria-hidden="true" className="size-4" />
+            </IconButton>
+          </DialogPrimitive.Close>
+        )}
       </DialogPrimitive.Content>
     </DialogPrimitive.Portal>
   );

@@ -1,5 +1,7 @@
 /* Wires the tokens into Tailwind. Default palettes and scales are removed on purpose,
    so a class like bg-red-500 simply does not exist. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --color-*: initial;
   --color-transparent: transparent;

@@ -59,6 +59,16 @@
   --blue-700: #1d4fa3;
   --blue-950: #122441;
 
+  /* Chart series. Chosen and checked for colour-blind separation, in this order. */
+  --series-teal-light: #008a7e;
+  --series-amber-light: #c26a06;
+  --series-indigo-light: #5161d6;
+  --series-pink-light: #b8437c;
+  --series-teal-dark: #10a294;
+  --series-amber-dark: #c67c12;
+  --series-indigo-dark: #6f83e8;
+  --series-pink-dark: #d0639b;
+
   /* Type: 7 steps */
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
@@ -134,10 +144,10 @@
   --skeleton: var(--gray-200);
   --overlay: rgb(15 17 22 / 0.48);
 
-  --chart-1: var(--teal-600);
-  --chart-2: var(--blue-600);
-  --chart-3: var(--amber-600);
-  --chart-4: var(--gray-500);
+  --chart-1: var(--series-teal-light);
+  --chart-2: var(--series-amber-light);
+  --chart-3: var(--series-indigo-light);
+  --chart-4: var(--series-pink-light);
 
   --elevation-1: 0 1px 2px rgb(15 17 22 / 0.08);
   --elevation-2: 0 4px 12px rgb(15 17 22 / 0.1), 0 1px 3px rgb(15 17 22 / 0.08);
@@ -185,10 +195,10 @@
   --skeleton: var(--gray-800);
   --overlay: rgb(0 0 0 / 0.64);
 
-  --chart-1: var(--teal-300);
-  --chart-2: var(--blue-300);
-  --chart-3: var(--amber-300);
-  --chart-4: var(--gray-400);
+  --chart-1: var(--series-teal-dark);
+  --chart-2: var(--series-amber-dark);
+  --chart-3: var(--series-indigo-dark);
+  --chart-4: var(--series-pink-dark);
 
   --elevation-1: 0 1px 2px rgb(0 0 0 / 0.24);
   --elevation-2: 0 4px 12px rgb(0 0 0 / 0.28);
