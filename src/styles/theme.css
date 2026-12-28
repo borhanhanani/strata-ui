@@ -92,25 +92,40 @@
   --animate-slide-out-left: slide-out-left var(--duration-base) var(--easing-exit);
 
   @keyframes fade-in {
-    from { opacity: 0; }
+    from {
+      opacity: 0;
+    }
   }
   @keyframes fade-out {
-    to { opacity: 0; }
+    to {
+      opacity: 0;
+    }
   }
   @keyframes pop-in {
-    from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+    }
   }
   @keyframes slide-in-right {
-    from { transform: translateX(100%); }
+    from {
+      transform: translateX(100%);
+    }
   }
   @keyframes slide-out-right {
-    to { transform: translateX(100%); }
+    to {
+      transform: translateX(100%);
+    }
   }
   @keyframes slide-in-left {
-    from { transform: translateX(-100%); }
+    from {
+      transform: translateX(-100%);
+    }
   }
   @keyframes slide-out-left {
-    to { transform: translateX(-100%); }
+    to {
+      transform: translateX(-100%);
+    }
   }
 }
 
