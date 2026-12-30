@@ -2,10 +2,10 @@
 
 Each entry gives the context, the options, the choice and the reason.
 
-## 1. Colour strategy
+## 1. Color strategy
 
-**Context.** A dense product UI needs colour to carry meaning, so it cannot also be decoration.
-**Options.** Several brand colours; one accent; monochrome.
+**Context.** A dense product UI needs color to carry meaning, so it cannot also be decoration.
+**Options.** Several brand colors; one accent; monochrome.
 **Choice.** A slightly cool graphite ramp, one deep teal accent, and green, amber, red and blue only for status.
 **Why.** With a single accent, "teal" reliably means action or selection. Graphite with a little blue sits well next to teal in both themes. Teal is calm enough for large filled buttons and dark enough in light mode to pass contrast with white text.
 
@@ -14,16 +14,16 @@ Each entry gives the context, the options, the choice and the reason.
 **Context.** Components must work in two themes and survive a rebrand.
 **Options.** Tailwind palette classes with `dark:` variants; CSS variables named by hue; CSS variables named by purpose.
 **Choice.** Two layers in one file: primitive ramps, then purpose names (`--surface`, `--text-muted`, `--accent-fg`). Only purpose names reach Tailwind, and the default palette is switched off with `--color-*: initial`.
-**Why.** A component written once is correct in both themes, and a wrong colour cannot be typed by accident. The docs colour page and the contrast tests both read `tokens.css`, so there is no second copy to drift.
+**Why.** A component written once is correct in both themes, and a wrong color cannot be typed by accident. The docs color page and the contrast tests both read `tokens.css`, so there is no second copy to drift.
 
 Two border tokens exist on purpose: `--border` is decorative, while `--border-strong` outlines form controls and must reach 3:1.
 
-## 3. Radix primitives vs building behaviour myself
+## 3. Radix primitives vs building behavior myself
 
 **Context.** Dialogs, menus, selects and tabs have long keyboard and ARIA specifications.
 **Options.** Write them; a fully styled library; headless primitives.
 **Choice.** Radix primitives, styled with our tokens. Native elements where they are enough (input, textarea, table, button).
-**Why.** Focus traps, typeahead and screen reader behaviour are where hand-built components usually fail. The design work stays ours.
+**Why.** Focus traps, typeahead and screen reader behavior are where hand-built components usually fail. The design work stays ours.
 
 One gap needed our own code: Radix returns focus to a `Dialog.Trigger`, but dialogs opened from state (the customer panel, the command menu) have none. `DialogContent` remembers the focused element and restores it.
 
@@ -45,11 +45,11 @@ One gap needed our own code: Radix returns focus to a `Dialog.Trigger`, but dial
 **Options.** Hand-drawn SVG; a canvas library; Recharts.
 **Choice.** Thin Recharts wrappers with one shared frame.
 **Why.** SVG accepts `var(--chart-1)` directly, so charts follow the theme with no JavaScript. The frame requires a `summary`, renders a hidden data table and adds a legend from two series.
-**Colours.** The accent teal is too muted to separate well as a data colour, so series have their own primitives, checked for colour-blind separation in both themes, and assigned in a fixed order. There is no dual-axis option.
+**Colors.** The accent teal is too muted to separate well as a data color, so series have their own primitives, checked for color-blind separation in both themes, and assigned in a fixed order. There is no dual-axis option.
 
 ## 7. Motion rules
 
-Durations are 120, 200 and 320ms. Animate transform and opacity; colour may transition on hover. Exits are faster than entrances. Nothing is hidden until an animation runs. Overlays use CSS keyframes, which Radix waits for on close. `motion` is used only where an element must animate out of React: the bulk action bar and the motion example. Reduced motion shortens the duration tokens, and `MotionConfig` removes movement.
+Durations are 120, 200 and 320ms. Animate transform and opacity; color may transition on hover. Exits are faster than entrances. Nothing is hidden until an animation runs. Overlays use CSS keyframes, which Radix waits for on close. `motion` is used only where an element must animate out of React: the bulk action bar and the motion example. Reduced motion shortens the duration tokens, and `MotionConfig` removes movement.
 
 ## 8. Forms
 
